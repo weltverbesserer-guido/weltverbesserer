@@ -51,10 +51,13 @@ body.hist #chipsCard,body.hist #iss{display:none}
 .m{display:block;padding:4px 0;border-bottom:1px solid rgba(120,160,255,.12);text-decoration:none;color:#e6efff;font-size:15px;line-height:1.25}
 .m b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400}.m span{color:#8aa2cc;font-size:13px}
 .l{padding:3px 0;font-size:15px;color:#e6efff;border-bottom:1px solid rgba(120,160,255,.12)}.l span{color:#8aa2cc;font-size:13px}
-body.hist #vid,body.hist #msg,body.hist #lau{display:none}
+body.hist #vid,body.hist #msg,body.hist #lau,body.hist #pass,body.hist #sky,body.hist #stat{display:none}
 #wv{position:absolute;left:675px;top:34px;background:rgba(20,40,80,.85);color:#cfe3ff;text-decoration:none;font-weight:600;font-size:14px;padding:7px 14px;border-radius:24px;border:1px solid #5fb4ff;z-index:6}#wv:hover{background:#1c3a70}
 #yr{width:300px;vertical-align:middle;accent-color:#ffd479}
 #sel .st{margin-top:6px;color:#ffd479;font-size:17px}#sel .ap{color:#9bb4dc;font-size:15px;margin-top:4px}
+#pass .l,#sky .l,#sel .chk{font-size:16px;line-height:1.4}.sm{font-size:14px;color:#8aa2cc}#pass b{color:#ffe58a}#sky b{color:#fff}#sel .chk{margin-top:8px;padding-top:6px;border-top:1px solid rgba(120,160,255,.25);color:#cfe0ff}#sel .chk b{color:#8fc0ff}
+.bar{display:flex;align-items:center;gap:8px;font-size:15px;height:20px}.bn{width:72px;color:#cfe0ff}.bf{height:11px;border-radius:5px;flex:none}.bv{color:#9bb4dc}
+.hrs{display:flex;align-items:flex-end;gap:2px;height:36px;margin-top:6px}.hrs i{flex:1;background:#6fa8ff;border-radius:2px 2px 0 0;display:block}
 </style></head><body>
 <div id="stage">
 <canvas id="c" width="1920" height="1080"></canvas>
@@ -64,10 +67,13 @@ body.hist #vid,body.hist #msg,body.hist #lau{display:none}
  <div class="card"><div class="kpis"><div><b id="k1">0</b><span>im Zeitfenster</span></div><div><b id="k2">0</b><span>letzte Stunde</span></div><div><b id="k3">0</b><span>ungeklärt</span></div></div></div>
  <div class="card" id="chipsCard"><h2>Filter: Form</h2><div class="chips" id="chips"></div></div>
  <div class="card" id="iss"></div>
+ <div class="card" id="pass"><h2>Nächster ISS-Überflug über Köln <small>sichtbar</small></h2><div id="pbody">Berechne ...</div></div>
+ <div class="card" id="sky"><h2>Himmel heute <small>eigene Berechnung · NOAA</small></h2><div id="kbody">Lade ...</div></div>
  <div class="card" id="vid"><h2>Neue Videos <small>ungeprüft · Quelle: YouTube</small></h2><div id="vbody"></div></div>
  <div class="card" id="msg"><h2>Neue Meldungen <small>ungeprüft · Mastodon, Bluesky</small></h2><div id="mbody">Lade ...</div></div>
  <div class="card" id="lau"><h2>Nächste Raketenstarts <small>mögliche Lichter am Himmel</small></h2><div id="lbody">Lade ...</div></div>
  <div class="card" id="sel"></div>
+ <div class="card" id="stat"><h2>Statistik <small>Demo-Daten</small></h2><div id="sbody"></div></div>
  <div class="card" id="list"><h2>Neueste Meldungen</h2><div id="rows"></div></div>
 </div>
 <div class="ctl" id="ctl">
@@ -76,7 +82,7 @@ body.hist #vid,body.hist #msg,body.hist #lau{display:none}
  <button id="pause" class="liveonly">Live: an</button><button id="rst">Ansicht zurück</button><button id="hist">Historie</button><button id="tour" class="histonly">Tour: an</button><span class="histonly" id="yrw">bis <input id="yr" type="range" min="1947" max="2026" value="2026"> <b id="yrv">2026</b></span>
  <span id="hint" class="liveonly" style="color:#7f95bb;font-size:16px;margin-left:8px">Mausrad = Zoom · Ziehen = Drehen · Klick = Details</span>
 </div>
-<div class="foot" id="foot">Karte: Natural Earth · Städte: GeoNames (grüne Raute: Landeshauptstadt) · ISS: Bahnberechnung (SGP4, satellite.js) aus TLE-Daten · Sichtungen: erfundene Beispieldaten · Meldungen: Mastodon/Bluesky (ungeprüft) · Starts: Launch Library 2 (The Space Devs).</div>
+<div class="foot" id="foot">Karte: Natural Earth · Städte: GeoNames (grüne Raute: Landeshauptstadt) · ISS: Bahnberechnung (SGP4, satellite.js) aus TLE-Daten · Sichtungen: erfundene Beispieldaten · Meldungen: Mastodon/Bluesky (ungeprüft) · Starts: Launch Library 2 (The Space Devs) · Kp: NOAA.</div>
 <a id="wv" href="https://weltverbesserer-guido.github.io/weltverbesserer/" target="_blank" rel="noopener">Mehr kostenlose Apps: Weltverbesserer</a>
 <a id="pp" href="https://paypal.me/BiboTheNerd" target="_blank" rel="noopener">Dankeschön per PayPal · @BiboTheNerd</a>
 <div id="tip"></div>
@@ -259,7 +265,7 @@ $("follow").onclick=()=>{follow=!follow;$("follow").classList.toggle("on",follow
 function setHist(on){
   hist=on;document.body.classList.toggle("hist",on);$("hist").textContent=on?"Live-Demo":"Historie";$("hist").classList.toggle("on",on);
   const d=$("demo");d.classList.toggle("h",on);d.textContent=on?"HISTORIE – dokumentierte Fälle":"DEMO – Sichtungen erfunden";
-  $("foot").textContent=on?"Historie: bekannte Fälle, Texte nach Wikipedia (englisch), Link je Eintrag. Positionen teils ungefähr. Einordnung ist nicht gleich Beweis. Karte: Natural Earth.":"Karte: Natural Earth · Städte: GeoNames (grüne Raute: Landeshauptstadt) · ISS: Bahnberechnung (SGP4, satellite.js) aus TLE-Daten · Sichtungen: erfundene Beispieldaten · Meldungen: Mastodon/Bluesky (ungeprüft) · Starts: Launch Library 2 (The Space Devs).";
+  $("foot").textContent=on?"Historie: bekannte Fälle, Texte nach Wikipedia (englisch), Link je Eintrag. Positionen teils ungefähr. Einordnung ist nicht gleich Beweis. Karte: Natural Earth.":"Karte: Natural Earth · Städte: GeoNames (grüne Raute: Landeshauptstadt) · ISS: Bahnberechnung (SGP4, satellite.js) aus TLE-Daten · Sichtungen: erfundene Beispieldaten · Meldungen: Mastodon/Bluesky (ungeprüft) · Starts: Launch Library 2 (The Space Devs) · Kp: NOAA.";
   const ks=document.querySelectorAll(".kpis span");if(!on){ks[0].textContent="im Zeitfenster";ks[1].textContent="letzte Stunde";ks[2].textContent="ungeklärt";document.querySelector("#list h2").textContent="Neueste Meldungen";}
   follow=false;$("follow").classList.remove("on");V=V0();dirty=true;panel();draw();
 }
@@ -336,6 +342,78 @@ async function loadLaunch(){
   }catch(e){if(!b.children.length||b.textContent==="Lade ...")b.textContent="Quelle derzeit nicht erreichbar.";}
 }
 loadMsgs();setInterval(loadMsgs,10*60*1000);loadLaunch();setInterval(loadLaunch,30*60*1000);
+// ---- Himmelsrechner: ISS-Überflug, Himmel heute, Erklärungs-Check, Statistik ----
+const D2R=Math.PI/180,KOELN={n:"Köln",lat:50.94,lon:6.96};
+const jdOf=d=>d/864e5+2440587.5;
+function sunEq(d){const n=jdOf(d)-2451545.0,L=(280.460+0.9856474*n)%360,gg=((357.528+0.9856003*n)%360)*D2R,
+  lam=(L+1.915*Math.sin(gg)+0.020*Math.sin(2*gg))*D2R,eps=(23.439-0.0000004*n)*D2R;
+  return{ra:Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec:Math.asin(Math.sin(eps)*Math.sin(lam)),lam,eps};}
+function sunAlt(ms,lat,lon){const s=sunEq(ms),H=satjs.gstime(new Date(ms))+lon*D2R-s.ra;
+  return Math.asin(Math.sin(lat*D2R)*Math.sin(s.dec)+Math.cos(lat*D2R)*Math.cos(s.dec)*Math.cos(H))/D2R;}
+function moonAt(ms){const age=(((jdOf(ms)-2451550.1)/29.530588853)%1+1)%1,ill=(1-Math.cos(2*Math.PI*age))/2;
+  const names=["Neumond","Zunehmende Sichel","Zunehmender Halbmond","Zunehmender Mond","Vollmond","Abnehmender Mond","Abnehmender Halbmond","Abnehmende Sichel"];
+  return{ill:Math.round(ill*100),name:names[Math.floor(age*8+.5)%8]};}
+// ISS: Blickwinkel und Sonnenlicht
+function issLook(ms,lat,lon){const d=new Date(ms),pv=satjs.propagate(satrec,d);if(!pv||!pv.position||!isFinite(pv.position.x))return null;
+  const gm=satjs.gstime(d),th=gm+lon*D2R,la0=lat*D2R,e2=0.00669437999014,N=6378.137/Math.sqrt(1-e2*Math.sin(la0)**2),
+    ox=(N+0.05)*Math.cos(la0)*Math.cos(th),oy=(N+0.05)*Math.cos(la0)*Math.sin(th),oz=(N*(1-e2)+0.05)*Math.sin(la0),
+    dx=pv.position.x-ox,dy=pv.position.y-oy,dz=pv.position.z-oz,rg=Math.hypot(dx,dy,dz),
+    up=dx*Math.cos(la0)*Math.cos(th)+dy*Math.cos(la0)*Math.sin(th)+dz*Math.sin(la0),
+    ea=-dx*Math.sin(th)+dy*Math.cos(th),
+    no=-dx*Math.sin(la0)*Math.cos(th)-dy*Math.sin(la0)*Math.sin(th)+dz*Math.cos(la0),
+    la={elevation:Math.asin(up/rg),azimuth:Math.atan2(ea,no)};
+  const se=sunEq(ms),sv=[Math.cos(se.lam),Math.sin(se.lam)*Math.cos(se.eps),Math.sin(se.lam)*Math.sin(se.eps)],r=pv.position,
+    dot=r.x*sv[0]+r.y*sv[1]+r.z*sv[2],rr=Math.hypot(r.x,r.y,r.z),lit=!(dot<0&&Math.sqrt(rr*rr-dot*dot)<6371);
+  return{el:la.elevation/D2R,az:((la.azimuth/D2R)%360+360)%360,lit};}
+const DIR=["Nord","Nordost","Ost","Südost","Süd","Südwest","West","Nordwest"];
+const dirOf=a=>DIR[Math.round(a/45)%8];
+function findPasses(lat,lon,n){const t0=Date.now(),out=[];let cur=null;
+  for(let t=t0;t<t0+48*3600e3;t+=20000){const L=issLook(t,lat,lon);if(!L)continue;
+    const vis=L.el>10&&L.lit&&sunAlt(t,lat,lon)<-6;
+    if(vis){if(!cur)cur={a:t,az0:L.az,max:L.el};cur.b=t;cur.az1=L.az;cur.max=Math.max(cur.max,L.el);}
+    else if(cur){out.push(cur);cur=null;if(out.length>=n)break;}}
+  if(cur&&out.length<n)out.push(cur);return out;}
+const hm=t=>new Date(t).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+function updPass(){const b=$("pbody");let ps=[];try{ps=findPasses(KOELN.lat,KOELN.lon,2);}catch(e){}
+  if(!ps.length){b.textContent="In den nächsten 48 Stunden kein sichtbarer Überflug.";return;}
+  b.innerHTML=ps.map(p=>`<div class="l"><b>${hm(p.a)} Uhr</b> · ${Math.max(1,Math.round((p.b-p.a)/60000))} min · max. ${Math.round(p.max)}°<br><span class="sm">von ${dirOf(p.az0)} nach ${dirOf(p.az1)}</span></div>`).join("")+
+    `<div class="sm" style="margin-top:4px">${tleInfo.live?"Berechnet aus aktuellen Bahndaten.":"Bahndaten veraltet, Zeiten können deutlich abweichen."} Sichtbar bei Dunkelheit und Sonnenlicht auf der ISS.</div>`;}
+// Meteorströme (ungefähre Aktivität: Start, Maximum, Ende als [Monat,Tag])
+const SHOWERS=[["Quadrantiden",[12,28],[1,3],[1,12]],["Lyriden",[4,14],[4,22],[4,30]],["η-Aquariden",[4,19],[5,6],[5,28]],["Perseiden",[7,17],[8,12],[8,24]],["Orioniden",[10,2],[10,21],[11,7]],["Leoniden",[11,6],[11,17],[11,30]],["Geminiden",[12,4],[12,14],[12,20]],["Ursiden",[12,17],[12,22],[12,26]]];
+function showerAt(ms){const d=new Date(ms),y=d.getFullYear(),dayOf=(m,dd,yy)=>Date.UTC(yy,m-1,dd);
+  for(const s of SHOWERS){for(const yy of [y-1,y,y+1]){let a=dayOf(s[1][0],s[1][1],yy),b=dayOf(s[3][0],s[3][1],yy);if(b<a)b=dayOf(s[3][0],s[3][1],yy+1);
+    if(ms>=a&&ms<=b+864e5)return{name:s[0],peak:s[2][1]+"."+s[2][0]+".",active:true};}}
+  let best=null;for(const s of SHOWERS){for(const yy of [y,y+1]){const a=dayOf(s[1][0],s[1][1],yy);if(a>ms&&(!best||a<best.a))best={a,name:s[0],peak:s[2][1]+"."+s[2][0]+"."};}}
+  return{name:best.name,peak:best.peak,active:false,days:Math.ceil((best.a-ms)/864e5)};}
+let kp=null;
+async function loadKp(){try{const r=await tmo("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",10000);if(!r.ok)throw 0;const j=await r.json();
+  const last=j[j.length-1];const v=Array.isArray(last)?parseFloat(last[1]):parseFloat(last.Kp);if(isFinite(v))kp=v;}catch(e){}updSky();}
+function updSky(){const b=$("kbody"),now=Date.now(),m=moonAt(now),sh=showerAt(now),h=[];
+  h.push(`<div class="l">Mond: ${m.name}, ${m.ill} % beleuchtet</div>`);
+  h.push(`<div class="l">${sh.active?`Meteorstrom aktiv: <b>${sh.name}</b>, Maximum um den ${sh.peak}`:`Nächster Meteorstrom: ${sh.name}, Maximum um den ${sh.peak} (in ${sh.days} Tagen)`}</div>`);
+  h.push(`<div class="l">Polarlicht-Index Kp: ${kp==null?"derzeit nicht abrufbar":`<b>${kp.toFixed(1).replace(".",",")}</b> · ${kp>=7?"Polarlicht auch in Mitteleuropa möglich":kp>=6?"Polarlicht in Norddeutschland möglich":"in Deutschland unwahrscheinlich"}`}</div>`);
+  b.innerHTML=h.join("");}
+// Erklärungs-Check für eine ausgewählte Demo-Sichtung
+function checkText(s){const L=[],sa=sunAlt(s.t,s.lat,s.lon);
+  L.push("Himmel: "+(sa>0?"Tageslicht":sa>-6?"bürgerliche Dämmerung":sa>-18?"Dämmerung":"Nacht"));
+  let iL=null;try{iL=issLook(s.t,s.lat,s.lon);}catch(e){}
+  if(iL)L.push(iL.el>0?`ISS stand ${Math.round(iL.el)}° über dem Horizont (${dirOf(iL.az)})${iL.lit&&sa<-6&&iL.el>10?", sichtbar möglich":iL.lit?"":", im Erdschatten"}`:"ISS unter dem Horizont");
+  const m=moonAt(s.t);L.push(`Mond: ${m.name} (${m.ill} %)`);
+  const sh=showerAt(s.t);if(sh.active)L.push(`Meteorstrom aktiv: ${sh.name}`);
+  return L;}
+function addCheck(){const s=sel;if(!s||hist)return;let L=[];try{L=checkText(s);}catch(e){return;}
+  const d=document.createElement("div");d.className="chk";d.innerHTML="<b>Erklärungs-Check</b> (gerechnet)<br>"+L.join("<br>")+`<div class="sm">Die Sichtung ist erfunden. Die Rechnung zeigt nur, was zu dieser Zeit am Ort am Himmel möglich war.</div>`;$("sel").appendChild(d);}
+// Statistik aus den sichtbaren Demo-Sichtungen
+function updStat(){const b=$("sbody");if(!b||hist)return;const list=visible();if(!list.length){b.textContent="Keine Daten.";return;}
+  const bs={},pl={},hh=new Array(24).fill(0);for(const s of list){bs[s.shape]=(bs[s.shape]||0)+1;pl[s.place]=(pl[s.place]||0)+1;hh[new Date(s.t).getHours()]++;}
+  const mx=Math.max(...Object.values(bs));
+  let h=Object.keys(SHAPES).filter(k=>bs[k]).sort((a,c)=>bs[c]-bs[a]).map(k=>`<div class="bar"><span class="bn">${k}</span><span class="bf" style="width:${Math.round(bs[k]/mx*100)}%;background:${SHAPES[k]}"></span><span class="bv">${bs[k]}</span></div>`).join("");
+  const top=Object.keys(pl).sort((a,c)=>pl[c]-pl[a]).slice(0,3).map(k=>`${k} (${pl[k]})`).join(", ");
+  const hmx=Math.max(1,...hh);
+  h+=`<div class="sm" style="margin-top:6px">Hotspots: ${top}</div><div class="hrs">${hh.map((v,i)=>`<i style="height:${Math.max(2,Math.round(v/hmx*34))}px" title="${i} Uhr: ${v}"></i>`).join("")}</div><div class="sm">Uhrzeiten (Ihre Ortszeit, 0 bis 23 Uhr) · Demo-Daten</div>`;
+  b.innerHTML=h;}
+{const _p=panel;panel=function(){_p();if(!hist){addCheck();updStat();}};}
+loadKp();setInterval(loadKp,30*60*1000);setInterval(updSky,10*60*1000);updPass();setInterval(updPass,5*60*1000);updSky();
 // ---- Live-Simulation ----
 function addLive(){if(!live)return;const s=mk(Date.now());s.born=Date.now();S.unshift(s);if(S.length>900)S.length=900;panel();draw();}
 (function loop(){addLive();setTimeout(loop,4000+rnd()*7000);})();
