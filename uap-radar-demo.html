@@ -131,12 +131,15 @@ HIST.forEach((c,i)=>c.i=i);
 const TLE0=["1 25544U 98067A   26231.14690894  .00010553  00000-0  19587-3 0  9992","2 25544  51.6332 348.4866 0007662  61.8697 298.3065 15.49503867581510"];
 let satrec=satjs.twoline2satrec(TLE0[0],TLE0[1]),tleInfo={live:false,txt:"Bahndaten vom 19.08.2026 (eingebauter Stand)"};
 async function loadTLE(){
+  const useT=(a,b,when,from)=>{const sr=satjs.twoline2satrec(a,b);const p=satjs.propagate(sr,new Date());if(!p||!p.position||!isFinite(p.position.x))throw 0;
+    satrec=sr;tleInfo={live:true,txt:"Bahndaten: CelesTrak, "+from+" "+new Date(when).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" Uhr"};issUpdate(true);if(typeof updPass==="function")updPass();};
+  let st=null;try{st=JSON.parse(localStorage.getItem("tle_iss")||"null");}catch(e){}
+  if(st&&Date.now()-st.t<2*3600e3){try{useT(st.a,st.b,st.t,"Stand");return;}catch(e){}}
   try{
     const r=await fetch("https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE",{cache:"no-store"});if(!r.ok)throw 0;
     const L=(await r.text()).split(/\r?\n/).map(s=>s.trim());const a=L.find(s=>s.startsWith("1 25544")),b=L.find(s=>s.startsWith("2 25544"));if(!a||!b)throw 0;
-    const sr=satjs.twoline2satrec(a,b);const p=satjs.propagate(sr,new Date());if(!p||!isFinite(p.position.x))throw 0;
-    satrec=sr;tleInfo={live:true,txt:"Bahndaten: CelesTrak, abgerufen "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" Uhr"};issUpdate(true);
-  }catch(e){}
+    useT(a,b,Date.now(),"abgerufen");try{localStorage.setItem("tle_iss",JSON.stringify({a,b,t:Date.now()}));}catch(e){}
+  }catch(e){if(st&&Date.now()-st.t<7*864e5){try{useT(st.a,st.b,st.t,"Stand");}catch(e2){}}}
 }
 loadTLE();setInterval(loadTLE,4*3600e3);
 function issAt(d){const pv=satjs.propagate(satrec,d);if(!pv||!isFinite(pv.position.x))return null;const gd=satjs.eciToGeodetic(pv.position,satjs.gstime(d));
