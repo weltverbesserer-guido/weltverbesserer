@@ -317,7 +317,8 @@ async function srcBsky(){const r=await tmo("https://api.bsky.app/xrpc/app.bsky.f
 async function loadMsgs(){
   const rs=await Promise.allSettled([srcMasto(),srcBsky()]);let a=[];rs.forEach(r=>{if(r.status==="fulfilled")a=a.concat(r.value);});
   const b=$("mbody");b.innerHTML="";
-  a=a.filter(m=>m.x.length>25&&isFinite(m.t)).sort((p,q)=>q.t-p.t).slice(0,3);
+  const BOT=/transmission intercepted|broadcasting|tune in|now playing|coast to coast|#nowplaying|dlvr\.it/i;const seen=new Set();
+  a=a.filter(m=>{if(m.x.length<=40||!isFinite(m.t)||BOT.test(m.x))return false;const k=m.x.slice(0,30).toLowerCase();if(seen.has(k))return false;seen.add(k);return true;}).sort((p,q)=>q.t-p.t).slice(0,3);
   if(!a.length){b.textContent=rs.every(r=>r.status==="rejected")?"Quellen derzeit nicht erreichbar.":"Keine passenden Beiträge.";return;}
   for(const m of a){const e=document.createElement("a");e.className="m";e.href=m.u;e.target="_blank";e.rel="noopener";
     const tb=document.createElement("b"),sp=document.createElement("span");tb.textContent=cut(m.x,130);
