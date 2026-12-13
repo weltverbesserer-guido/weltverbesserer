@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <!-- Videokarte einrichten: https://weltverbesserer-guido.github.io/weltverbesserer/anleitung-youtube-schluessel.html -->
-
 <html lang="de"><head><meta charset="utf-8"><title>UAP-Radar (Demo)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -289,7 +288,7 @@ function vShowKey(msg){const b=$("vbody");b.innerHTML="";const d=document.create
   const m=document.createElement("div");m.style.width="100%";m.textContent=msg||"Kostenlosen YouTube-API-Schlüssel eintragen (Google Cloud, YouTube Data API v3):";d.appendChild(m);
   const i=document.createElement("input");i.placeholder="API-Schlüssel";i.type="password";const bt=document.createElement("button");bt.textContent="Speichern";
   bt.onclick=()=>{const v=i.value.trim();if(!v)return;ytKey=v;try{localStorage.setItem(VK,v);}catch(e){}loadVids();};d.appendChild(i);d.appendChild(bt);b.appendChild(d);}
-const ADM=/[?&]admin\b/.test(location.search);
+const ADM=/[?&]admin\b/.test(location.search)||location.protocol==="file:";
 async function loadVids(){
   if(!ytKey){if(ADM)vShowKey();else $("vid").style.display="none";return;}
   try{
