@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube-Schlüssel für das UAP-Radar – Weltverbesserer</title>
+<meta name="description" content="So richten Sie die Videokarte im UAP-Radar mit einem eigenen kostenlosen YouTube-API-Schlüssel ein.">
+<style>
+:root{--bg:#F7F8FA;--surface:#FFFFFF;--ink:#1C2333;--muted:#5A6478;--line:#DDE2EA;--accent:#0F7B6C;--accent-ink:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12161F;--surface:#1A202C;--ink:#E8ECF2;--muted:#A3ADBF;--line:#2C3444;--accent:#3CC3AE;--accent-ink:#0B1F1C;color-scheme:dark}}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+.wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.75rem;margin-bottom:2.5rem}
+.top a.home{font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.top nav a{margin-left:1rem;font-size:.9rem;color:var(--muted)}
+h1{font-size:2.6rem;line-height:1.1;margin:0 0 1rem;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin:2.5rem 0 .75rem}
+p.lead{font-size:1.15rem;color:var(--muted);margin:0 0 2rem;max-width:36rem}
+.promise{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.9rem;color:var(--muted);margin-bottom:2.5rem}
+.promise span::before{content:"✓ ";color:var(--accent);font-weight:700}
+.tool{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:1.25rem 1.4rem;margin-bottom:1rem}
+.tool.soon{border-left-color:var(--line)}
+.tool h3{margin:0 0 .35rem;font-size:1.15rem}
+.tool p{margin:0 0 .9rem;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:.6rem 1.1rem;border-radius:8px}
+.status{font-size:.85rem;color:var(--muted);font-style:italic}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--muted)}
+.legal p,.legal li{color:var(--ink)}
+@media (max-width:520px){h1{font-size:2rem}}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="home" href="index.html">Weltverbesserer</a><nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
+<main class="legal">
+<h1>YouTube-Schlüssel für das UAP-Radar</h1>
+<p class="lead">Die Karte „Neue Videos“ im UAP-Radar braucht einen eigenen, kostenlosen API-Schlüssel von Google. Auf dieser Seite ist keiner hinterlegt. Der Schlüssel wird nur in Ihrem Browser gespeichert.</p>
+<h2>Schritte</h2>
+<ol>
+<li>Melden Sie sich bei der <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> an und legen Sie ein neues Projekt an.</li>
+<li>Öffnen Sie „APIs und Dienste“, dann „Bibliothek“. Suchen Sie „YouTube Data API v3“ und klicken Sie auf „Aktivieren“.</li>
+<li>Öffnen Sie „Anmeldedaten“ und wählen Sie „Anmeldedaten erstellen“, dann „API-Schlüssel“.</li>
+<li>Beschränken Sie den Schlüssel auf die „YouTube Data API v3“. Wenn Sie das Radar später selbst online stellen, beschränken Sie ihn zusätzlich auf Ihre Webadresse.</li>
+<li>Öffnen Sie das UAP-Radar mit dem Zusatz <code>?admin=1</code> hinter dem Dateinamen, also zum Beispiel <code>uap-radar-demo.html?admin=1</code>.</li>
+<li>Tragen Sie den Schlüssel in das Feld „Neue Videos“ ein und klicken Sie auf „Speichern“. Danach erscheinen die neuesten Videos zum Suchbegriff „UFO sighting“.</li>
+</ol>
+<h2>Gut zu wissen</h2>
+<ul>
+<li>Die Karte zeigt nur Titel, Kanal und Link. Die Videos sind ungeprüft.</li>
+<li>Der Schlüssel liegt im lokalen Speicher Ihres Browsers (LocalStorage) und verlässt ihn nur bei der Anfrage an YouTube. Geben Sie ihn nicht weiter und veröffentlichen Sie ihn nicht.</li>
+<li>Die Nutzung ist kostenlos. Richten Sie in Google Cloud keine Abrechnung ein. Die Suche ist bei neuen Projekten auf wenige Anfragen pro Tag begrenzt (in meinem Projekt zeigte die Konsole 100). Die Seite fragt nur alle 30 Minuten an.</li>
+<li>Es gelten die Nutzungsbedingungen von Google und YouTube.</li>
+</ul>
+<p><a class="btn" href="uap-radar-demo.html">Zum UAP-Radar</a></p>
+</main>
+<footer><span>© 2026 Guido Veithen · Freie Software (GPLv3)</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+</div>
+</body>
+</html>
