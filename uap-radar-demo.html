@@ -12,7 +12,7 @@ canvas{position:absolute;left:0;top:0}
 .head h1 span{color:#6cf2a8}
 .head .s{font-size:20px;color:#9bb4dc;margin-top:2px}
 .demo{position:absolute;left:340px;top:26px;background:#5a1a24;border:1px solid #ff6b81;color:#ffd5da;padding:6px 14px;border-radius:8px;font-weight:700;font-size:20px}
-.panel{position:absolute;left:1340px;top:20px;width:560px;bottom:84px;display:flex;flex-direction:column;gap:10px}
+.panel{position:absolute;left:1340px;top:20px;width:560px;bottom:84px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#3a5a9a transparent;padding-right:6px;box-sizing:border-box}.panel>*{flex:none}
 .card{background:rgba(14,26,52,.82);border:1px solid rgba(120,160,255,.25);border-radius:12px;padding:10px 16px}
 .card h2{font-size:20px;color:#8fc0ff;margin-bottom:4px}
 .kpis{display:flex;gap:10px}.kpis div{flex:1;text-align:center}.kpis b{display:block;font-size:38px;color:#6cf2a8;line-height:1.1}.kpis span{font-size:16px;color:#9bb4dc}
@@ -25,7 +25,7 @@ canvas{position:absolute;left:0;top:0}
 #sel b.t{font-size:22px;color:#fff}
 #sel .src{margin-top:6px;font-size:16px;color:#ffc66b}
 #sel a{color:#8fd0ff;text-decoration:underline}
-#list{flex:1;overflow:hidden;min-height:0}
+#list{overflow:visible}
 .row{display:flex;gap:8px;font-size:17px;padding:3px 0;border-bottom:1px solid rgba(120,160,255,.12);cursor:pointer}
 .row .d{width:11px;height:11px;border-radius:50%;margin-top:6px;flex:none}
 .row .p{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .a{color:#8aa2cc;flex:none}
